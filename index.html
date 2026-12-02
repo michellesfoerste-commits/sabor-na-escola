@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acompanhe o cardápio e a alimentação escolar.">
+    <title>Sabor na Escola</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="cabecalho">
+    <a href="#inicio" class="logo">
+        <span>🍏</span>
+        <h2>Sabor na Escola</h2>
+    </a>
+
+    <nav class="menu">
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#hoje-escola">Hoje na escola</a>
+        <a href="#painel">Calendário</a>
+        <a href="#sobre-nos">Sobre nós</a>
+    </nav>
+
+    <button type="button" id="abrir-modal-admin" class="botao-admin">
+        🔐 Área administrativa
+    </button>
+</header>
+
+<main>
+
+    <!-- APRESENTAÇÃO -->
+    <section class="inicio" id="inicio">
+        <div class="conteudo-inicio">
+            <span class="subtitulo">ALIMENTAÇÃO ESCOLAR</span>
+            <h1>Comer bem faz parte de aprender!</h1>
+
+            <p>
+                Aqui você pode acompanhar as três refeições diárias da escola
+                (lanche da manhã, almoço e lanche da tarde) e descobrir a
+                importância de uma alimentação saudável.
+            </p>
+
+            <a href="#cardapio" class="botao-cardapio">
+                Conhecer cardápio →
+            </a>
+        </div>
+
+        <div class="imagem-inicio">
+            <img
+                src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80"
+                alt="Alimentação saudável">
+        </div>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section class="secao" id="cardapio">
+
+        <div class="titulo-cardapio">
+            <div>
+                <span class="identificador">ALIMENTAÇÃO COMPLETA</span>
+                <h2>Cardápio da semana</h2>
+                <p>Lanche da manhã, almoço e lanche da tarde preparados todos os dias.</p>
+            </div>
+
+            <div class="acoes-cardapio">
+                <span class="data-cardapio" id="semana-atual">
+                    📅 Cardápio semanal
+                </span>
+
+                <button type="button" id="abrir-modo-tv" class="btn-modo-tv">
+                    📺 Tela do Refeitório
+                </button>
+
+                <button type="button" id="baixar-pdf">
+                    📄 Baixar PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- ALERTA DE ALERGÊNICOS E SUBSTITUIÇÕES -->
+        <div class="alerta-nutricao">
+            <span>⚠️</span>
+            <p>
+                <strong>Aviso importante:</strong> O cardápio contempla 3 refeições diárias e está sujeito a pequenas alterações conforme a sazonalidade dos alimentos frescos. Alunos com restrições alimentares possuem acompanhamento adaptado pela equipe de nutrição.
+            </p>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="barra-filtros">
+            <input
+                type="text"
+                id="filtro-alimento"
+                placeholder="Buscar alimento (ex.: strogonoff, pizza, sobrecoxa, hambúrguer...)"
+                aria-label="Buscar alimento">
+
+            <select id="filtro-dia" aria-label="Filtrar por dia">
+                <option value="">Todos os dias</option>
+                <option value="segunda">Segunda-feira</option>
+                <option value="terça">Terça-feira</option>
+                <option value="quarta">Quarta-feira</option>
+                <option value="quinta">Quinta-feira</option>
+                <option value="sexta">Sexta-feira</option>
+            </select>
+
+            <select id="filtro-tipo" aria-label="Filtrar por refeição">
+                <option value="">Todas as refeições (3/dia)</option>
+                <option value="manha">Somente Lanche da Manhã</option>
+                <option value="almoco">Somente Almoço</option>
+                <option value="tarde">Somente Lanche da Tarde</option>
+            </select>
+
+            <select id="filtro-restricao" aria-label="Filtrar por restrição alimentar">
+                <option value="">Todas as restrições</option>
+                <option value="glúten">Sem glúten</option>
+                <option value="leite">Sem leite</option>
+            </select>
+
+            <button type="button" id="limpar-filtros">
+                Limpar
+            </button>
+        </div>
+
+        <!-- CARDS DO CARDÁPIO (RENDERIZADOS PELO JS) -->
+        <div class="refeicoes" id="lista-refeicoes"></div>
+
+        <p id="aviso-sem-resultado">
+            Nenhuma refeição encontrada para esse filtro.
+        </p>
+
+    </section>
+
+    <!-- HOJE NA ESCOLA E INFORMAÇÕES NUTRICIONAIS -->
+    <section class="secao novidades" id="hoje-escola">
+
+        <div class="titulo-cardapio">
+            <div>
+                <span class="identificador">ACOMPANHAMENTO DIÁRIO</span>
+                <h2 id="secao-hoje-heading">Hoje na escola</h2>
+                <p>Confira as 3 refeições programadas (clique em um dia no calendário abaixo para consultar outras datas).</p>
+            </div>
+        </div>
+
+        <div class="novidades-grid">
+
+            <article class="novidade-card">
+                <span class="icone-novidade">🍽️</span>
+                <h3 id="hoje-titulo">Cardápio completo do dia</h3>
+                <p id="hoje-descricao">
+                    Consulte as refeições programadas para hoje.
+                </p>
+                <div id="hoje-detalhes"></div>
+            </article>
+
+            <article class="novidade-card">
+                <span class="icone-novidade">🥗</span>
+                <h3>Informações nutricionais (total diário das 3 refeições)</h3>
+                <p>Valores estimados e validados pela equipe de nutrição escolar.</p>
+
+                <div class="nutrientes">
+                    <div>
+                        <strong>Calorias totais</strong>
+                        <span id="nutri-calorias">1.180 kcal</span>
+                    </div>
+                    <div>
+                        <strong>Proteínas</strong>
+                        <span id="nutri-proteinas">56 g</span>
+                    </div>
+                    <div>
+                        <strong>Carboidratos</strong>
+                        <span id="nutri-carboidratos">152 g</span>
+                    </div>
+                    <div>
+                        <strong>Fibras</strong>
+                        <span id="nutri-fibras">16 g</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- CALENDÁRIO E PROGRESSO -->
+    <section class="secao painel" id="painel">
+
+        <div class="painel-grid">
+
+            <!-- CALENDÁRIO -->
+            <div class="painel-card calendario">
+
+                <div class="titulo-painel">
+                    <span>📅</span>
+                    <h2>Calendário de refeições</h2>
+                </div>
+
+                <div class="mes-calendario">
+                    <button type="button" id="mes-anterior" aria-label="Mês anterior">‹</button>
+                    <h3 id="mes-ano"></h3>
+                    <button type="button" id="mes-proximo" aria-label="Próximo mês">›</button>
+                </div>
+
+                <div class="dias-calendario">
+                    <span>Dom</span>
+                    <span>Seg</span>
+                    <span>Ter</span>
+                    <span>Qua</span>
+                    <span>Qui</span>
+                    <span>Sex</span>
+                    <span>Sáb</span>
+                </div>
+
+                <div class="datas" id="datas-calendario"></div>
+
+                <p class="legenda-calendario">
+                    <span></span> Dia atual • Clique em um dia letivo para ver as 3 refeições acima
+                </p>
+
+            </div>
+
+            <!-- PROGRESSO -->
+            <div class="painel-card progresso">
+
+                <div class="titulo-painel">
+                    <span>📈</span>
+                    <h2>Progresso da semana</h2>
+                </div>
+
+                <p id="mensagem-progresso">
+                    Acompanhe os dias da semana.
+                </p>
+
+                <div class="dias-progresso" id="dias-progresso">
+                    <span>Seg</span>
+                    <span>Ter</span>
+                    <span>Qua</span>
+                    <span>Qui</span>
+                    <span>Sex</span>
+                </div>
+
+                <div class="barra">
+                    <div id="progresso-barra"></div>
+                </div>
+
+                <strong id="porcentagem">0%</strong>
+
+                <p class="texto-progresso">
+                    Da semana letiva concluída.
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MURAL DE AVISOS E AVALIAÇÃO RÁPIDA -->
+    <section class="secao" id="mural">
+        <div class="novidades-grid">
+
+            <!-- MURAL -->
+            <div>
+                <div class="titulo-cardapio">
+                    <div>
+                        <span class="identificador">COMUNICAÇÃO</span>
+                        <h2>Mural de avisos</h2>
+                        <p>Fique por dentro das novidades da alimentação escolar.</p>
+                    </div>
+                </div>
+
+                <div id="lista-avisos" class="lista-avisos"></div>
+            </div>
+
+            <!-- AVALIAÇÃO RÁPIDA EM 1 CLIQUE -->
+            <div id="avaliacao">
+                <div class="titulo-cardapio">
+                    <div>
+                        <span class="identificador">SUA OPINIÃO</span>
+                        <h2>O que achou das refeições?</h2>
+                        <p>Clique em uma reação abaixo para votar no cardápio de hoje.</p>
+                    </div>
+                </div>
+
+                <div class="box-avaliacao-rapida">
+                    <div class="botoes-reacao">
+                        <button type="button" class="btn-reacao" data-nota="5">
+                            <span>😍</span>
+                            <small>Amei</small>
+                        </button>
+                        <button type="button" class="btn-reacao" data-nota="4">
+                            <span>😊</span>
+                            <small>Gostei</small>
+                        </button>
+                        <button type="button" class="btn-reacao" data-nota="3">
+                            <span>😐</span>
+                            <small>Regular</small>
+                        </button>
+                        <button type="button" class="btn-reacao" data-nota="2">
+                            <span>🙁</span>
+                            <small>Não gostei</small>
+                        </button>
+                    </div>
+
+                    <div class="resumo-satisfacao">
+                        <div>
+                            <strong id="media-avaliacao">⭐ 4.8 / 5.0</strong>
+                            <span id="total-votos">Baseado em 24 avaliações da semana</span>
+                        </div>
+                        <span class="selo-aprovacao" id="percentual-aprovacao">96% de aprovação</span>
+                    </div>
+
+                    <p id="retorno-avaliacao" class="retorno-msg" aria-live="polite"></p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SOBRE NÓS -->
+    <section id="sobre-nos" class="secao-container">
+
+        <div class="grid-quatro-colunas">
+
+            <div class="coluna-info">
+                <h2>Conheça o projeto</h2>
+
+                <p class="texto-apoio">
+                    O <strong>Sabor na Escola</strong> foi criado para promover
+                    uma alimentação saudável e equilibrada, contribuindo
+                    para o desenvolvimento e aprendizagem dos estudantes.
+                </p>
+
+                <div class="bloco-missao">
+                    <h3>Nossa missão</h3>
+                    <p>Oferecer refeições nutritivas e saborosas, promovendo saúde e qualidade de vida.</p>
+                </div>
+
+                <div class="bloco-objetivos">
+                    <h3>Nossos objetivos</h3>
+                    <ul>
+                        <li>Incentivar hábitos alimentares saudáveis</li>
+                        <li>Valorizar alimentos in natura e regionais</li>
+                        <li>Garantir segurança alimentar e nutricional</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="coluna-info">
+                <h2>Dicas de alimentação saudável</h2>
+
+                <div class="card-dica">
+                    <span class="icone-dica">💧</span>
+                    <div>
+                        <h4>Hidrate-se sempre</h4>
+                        <p>Beba água ao longo do dia para manter o corpo hidratado e a mente alerta.</p>
+                    </div>
+                </div>
+
+                <div class="card-dica">
+                    <span class="icone-dica">🍎</span>
+                    <div>
+                        <h4>Coma frutas todos os dias</h4>
+                        <p>Frutas fornecem vitaminas, minerais e fibras essenciais para a saúde.</p>
+                    </div>
+                </div>
+
+                <div class="card-dica">
+                    <span class="icone-dica">🥗</span>
+                    <div>
+                        <h4>Varie os alimentos</h4>
+                        <p>Uma alimentação variada é a chave para obter todos os nutrientes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div class="coluna-info">
+                <h2>Perguntas frequentes</h2>
+
+                <details class="faq-item">
+                    <summary>Como é elaborado o cardápio escolar?</summary>
+                    <p>O cardápio é planejado por nutricionistas seguindo as diretrizes do PNAE, respeitando as necessidades de cada faixa etária.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>O cardápio atende restrições alimentares?</summary>
+                    <p>Sim! Identificamos alergênicos e preparamos opções adaptadas conforme orientação profissional.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Os alimentos são de origem adequada?</summary>
+                    <p>Priorizamos alimentos frescos e adquiridos da agricultura familiar local.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Como são feitas as substituições?</summary>
+                    <p>Caso algum ingrediente falte, a equipe de nutrição substitui por outro item adequado.</p>
+                </details>
+            </div>
+
+            <!-- CONTATO -->
+            <div class="coluna-info">
+                <h2>Fale conosco</h2>
+
+                <p class="texto-apoio">
+                    Tem sugestões, dúvidas ou deseja informar restrição alimentar?
+                </p>
+
+                <form id="form-contato" class="form-contato">
+                    <div class="linha-dupla">
+                        <input type="text" placeholder="Seu nome" required>
+                        <input type="email" placeholder="Seu e-mail" required>
+                    </div>
+
+                    <select required>
+                        <option value="">Tipo de contato</option>
+                        <option value="duvida">Dúvida sobre o cardápio</option>
+                        <option value="restricao">Informar restrição alimentar</option>
+                        <option value="sugestao">Sugestão ou elogio</option>
+                    </select>
+
+                    <textarea rows="4" placeholder="Sua mensagem..." required></textarea>
+
+                    <button type="submit" class="btn-verde">
+                        ✉️ Enviar mensagem
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- MODO TELA DO REFEITÓRIO / TV (TELA CHEIA) -->
+<div id="tela-refeitorio" class="tv-overlay" hidden>
+    <div class="tv-container">
+        <header class="tv-topo">
+            <div class="tv-marca">
+                <span>🍏</span>
+                <div>
+                    <strong>SABOR NA ESCOLA</strong>
+                    <small>PAINEL DO REFEITÓRIO</small>
+                </div>
+            </div>
+
+            <div class="tv-dias-seletor" id="tv-seletor-dias">
+                <button type="button" data-dia="segunda">Seg</button>
+                <button type="button" data-dia="terça">Ter</button>
+                <button type="button" data-dia="quarta">Qua</button>
+                <button type="button" data-dia="quinta">Qui</button>
+                <button type="button" data-dia="sexta">Sex</button>
+            </div>
+
+            <div class="tv-relogio-box">
+                <span id="tv-relogio">00:00</span>
+                <button type="button" id="fechar-modo-tv" class="btn-fechar-tv">✕ Sair da TV</button>
+            </div>
+        </header>
+
+        <div class="tv-subtopo">
+            <h1 id="tv-dia-titulo">CARDÁPIO DE HOJE</h1>
+            <span id="tv-status-turno" class="tv-badge-turno">Servindo agora</span>
+        </div>
+
+       <div class="tv-grid-refeicoes">
+            <div class="tv-card" id="tv-card-manha">
+                <div class="tv-card-topo">
+                    <span>☀️ LANCHE DA MANHÃ</span>
+                    <small>09h30</small>
+                </div>
+                <img id="tv-img-manha" src="" alt="Lanche da manhã">
+                <p id="tv-texto-manha"></p>
+            </div>
+
+            <div class="tv-card" id="tv-card-almoco">
+                <div class="tv-card-topo">
+                    <span>🍽️ ALMOÇO</span>
+                    <small>11h45</small>
+                </div>
+                <img id="tv-img-almoco" src="" alt="Almoço">
+                <p id="tv-texto-almoco"></p>
+            </div>
+
+            <div class="tv-card" id="tv-card-tarde">
+                <div class="tv-card-topo">
+                    <span>🌤️ LANCHE DA TARDE</span>
+                    <small>15h30</small>
+                </div>
+                <img id="tv-img-tarde" src="" alt="Lanche da tarde">
+                <p id="tv-texto-tarde"></p>
+            </div>
+        </div>
+
+        <footer class="tv-rodape">
+            <div class="tv-aviso-rotativo">
+                📢 <span id="tv-aviso-texto">Sirva apenas o que for comer! Juntos evitamos o desperdício de alimentos na escola.</span>
+            </div>
+            <div class="tv-nutri-resumo" id="tv-nutri-resumo">
+                Total diário: 1.220 kcal • 58g Proteínas
+            </div>
+        </footer>
+    </div>
+</div>
+
+<!-- MODAL DA ÁREA ADMINISTRATIVA -->
+<div id="modal-admin" class="modal-overlay" hidden>
+    <div class="modal-conteudo" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-admin">
+        <button type="button" id="fechar-modal-admin" class="btn-fechar-modal" aria-label="Fechar janela">✕</button>
+
+        <!-- TELA DE LOGIN -->
+        <div id="admin-login">
+            <h3 id="titulo-modal-admin">🔐 Acesso administrativo</h3>
+            <p>Entre para editar as 3 refeições diárias e gerenciar o mural de avisos (senha: <strong>admin123</strong>).</p>
+
+            <input
+                type="password"
+                id="senha-admin"
+                placeholder="Digite a senha (admin123)"
+            >
+
+            <button type="button" id="entrar-admin" class="btn-verde">
+                Entrar no painel
+            </button>
+
+            <p id="erro-admin" class="erro-msg" aria-live="polite"></p>
+        </div>
+
+        <!-- PAINEL LOGADO -->
+        <div id="admin-painel" hidden>
+            <div class="admin-topo">
+                <h3>⚙️ Painel da Nutrição e Gestão</h3>
+                <button type="button" id="sair-admin" class="btn-sair">Sair</button>
+            </div>
+
+            <div class="admin-abas">
+                <button type="button" class="aba-admin ativa" data-aba="aba-cardapio">🍽️ Editar Cardápio</button>
+                <button type="button" class="aba-admin" data-aba="aba-avisos">📢 Mural de Avisos</button>
+            </div>
+
+            <!-- ABA 1: EDITAR CARDÁPIO -->
+            <div id="aba-cardapio" class="conteudo-aba">
+                <form id="form-editar-cardapio" class="form-admin-grid">
+                    <div>
+                        <label>Dia da semana</label>
+                        <select id="edit-dia">
+                            <option value="segunda">Segunda-feira</option>
+                            <option value="terça">Terça-feira</option>
+                            <option value="quarta">Quarta-feira</option>
+                            <option value="quinta">Quinta-feira</option>
+                            <option value="sexta">Sexta-feira</option>
+                        </select>
+                    </div>
+
+                    <label>☀️ Lanche da manhã</label>
+                    <input type="text" id="edit-manha" required>
+
+                    <label>🍽️ Almoço (refeição principal)</label>
+                    <input type="text" id="edit-almoco" required>
+
+                    <label>🌤️ Lanche da tarde</label>
+                    <input type="text" id="edit-tarde" required>
+
+                    <div class="linha-dupla">
+                        <div>
+                            <label>Calorias diárias (ex.: 1.180 kcal)</label>
+                            <input type="text" id="edit-kcal" required>
+                        </div>
+                        <div>
+                            <label>Proteínas diárias (ex.: 56 g)</label>
+                            <input type="text" id="edit-prot" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-verde">💾 Salvar alterações do dia</button>
+                    <p id="retorno-edit-cardapio" class="retorno-msg"></p>
+                </form>
+            </div>
+
+            <!-- ABA 2: MURAL DE AVISOS -->
+            <div id="aba-avisos" class="conteudo-aba" hidden>
+                <form id="form-aviso">
+                    <div class="linha-dupla">
+                        <select id="categoria-aviso" required>
+                            <option value="CARDÁPIO">Categoria: Cardápio</option>
+                            <option value="NUTRIÇÃO">Categoria: Nutrição</option>
+                            <option value="PROJETO">Categoria: Projeto</option>
+                            <option value="COMUNICADO">Categoria: Comunicado</option>
+                        </select>
+                        <input
+                            type="text"
+                            id="titulo-aviso"
+                            placeholder="Título do aviso"
+                            maxlength="80"
+                            required
+                        >
+                    </div>
+                    <textarea
+                        id="texto-aviso"
+                        rows="2"
+                        maxlength="500"
+                        placeholder="Escreva o comunicado..."
+                        required
+                    ></textarea>
+                    <button type="submit" class="btn-verde">📢 Publicar aviso</button>
+                </form>
+
+                <h4>Avisos ativos</h4>
+                <div id="admin-lista-avisos"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BOTÃO VOLTAR AO TOPO -->
+<button type="button" id="btn-topo" title="Voltar ao topo" aria-label="Voltar ao topo">↑</button>
+
+<!-- RODAPÉ -->
+<footer class="rodape">
+    <div class="rodape-conteudo">
+        <div class="rodape-coluna">
+            <div class="logo-rodape">🍏 <strong>Sabor na Escola</strong></div>
+            <p>Alimentação saudável hoje, aprendizado para toda a vida.</p>
+        </div>
+
+        <div class="rodape-coluna">
+            <h4>Links úteis</h4>
+            <ul class="links-rodape">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#cardapio">Cardápio</a></li>
+                <li><a href="#painel">Calendário</a></li>
+                <li><a href="#sobre-nos">Sobre nós</a></li>
+            </ul>
+        </div>
+
+        <div class="rodape-coluna">
+            <h4>Acessibilidade</h4>
+            <div class="botoes-acessibilidade">
+                <button type="button" onclick="mudarFonte(1)">A+ Aumentar texto</button>
+                <button type="button" onclick="mudarFonte(-1)">A- Diminuir texto</button>
+                <button type="button" onclick="alternarContraste()">◐ Alto contraste</button>
+            </div>
+        </div>
+
+        <div class="rodape-coluna">
+            <h4>Contato</h4>
+            <p>✉️ contato@sabornaescola.com.br</p>
+            <p>📞 (11) 3456-7890</p>
+            <p>📍 Rua das Flores, 123 - Centro</p>
+        </div>
+    </div>
+
+    <div class="rodape-base">
+        <p>© 2026 Sabor na Escola. Todos os direitos reservados.</p>
+    </div>
+</footer>
+<script>
+    
+document.addEventListener("DOMContentLoaded", function () {
+
+    // =====================================
+    // 1. CONFIGURAÇÕES INICIAIS
+    // =====================================
+
+    const hoje = new Date();
+
+    const ordemDias = [
+        "segunda",
+        "terça",
+        "quarta",
+        "quinta",
+        "sexta"
+    ];
+
+    const diasNomes = [
+        "domingo",
+        "segunda",
+        "terça",
+        "quarta",
+        "quinta",
+        "sexta",
+        "sábado"
+    ];
+
+    const cardapioPadrao = {
+        "segunda": {
+            label: "SEGUNDA-FEIRA",
+            img: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=400&q=80",
+            imgManha: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&q=80",
+            imgAlmoco: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=500&q=80",
+            imgTarde: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&q=80",
+            manha: "Pão francês com manteiga e café com leite.",
+            almoco: "Sobrecoxa assada, arroz, feijão, salada e melancia.",
+            tarde: "Pizza caseira e suco de maracujá.",
+            tags: ["Glúten", "Leite"],
+            nutri: {
+                kcal: "1.220 kcal",
+                prot: "58 g",
+                carb: "156 g",
+                fib: "15 g"
+            }
+        },
+
+        "terça": {
+            label: "TERÇA-FEIRA",
+            img: "https://images.unsplash.com/photo-1543339308-43e59d6b73a6?w=400&q=80",
+            imgManha: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=500&q=80",
+            imgAlmoco: "https://images.unsplash.com/photo-1543339308-43e59d6b73a6?w=500&q=80",
+            imgTarde: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500&q=80",
+            manha: "Pão de batata com queijo mussarela e suco de morango.",
+            almoco: "Strogonoff, arroz, salada e laranja.",
+            tarde: "Pão de milho com carne de frango desfiada e leite com achocolatado.",
+            tags: ["Glúten", "Leite"],
+            nutri: {
+                kcal: "1.260 kcal",
+                prot: "62 g",
+                carb: "160 g",
+                fib: "14 g"
+            }
+        },
+
+        "quarta": {
+            label: "QUARTA-FEIRA",
+            img: "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&q=80",
+            imgManha: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500&q=80",
+            imgAlmoco: "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500&q=80",
+            imgTarde: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80",
+            manha: "Pão de milho com carne de frango desfiada e leite com achocolatado.",
+            almoco: "Carne bovina, arroz, purê de batata e mariola.",
+            tarde: "Hambúrguer e suco de caju.",
+            tags: ["Glúten", "Leite"],
+            nutri: {
+                kcal: "1.290 kcal",
+                prot: "64 g",
+                carb: "168 g",
+                fib: "13 g"
+            }
+        },
+
+        "quinta": {
+            label: "QUINTA-FEIRA",
+            img: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&q=80",
+            imgManha: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&q=80",
+            imgAlmoco: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500&q=80",
+            imgTarde: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=500&q=80",
+            manha: "Pão francês com manteiga e café com leite.",
+            almoco: "Frango ensopado, macarrão e salada.",
+            tarde: "Pão de batata com queijo mussarela e suco de morango.",
+            tags: ["Glúten", "Leite"],
+            nutri: {
+                kcal: "1.190 kcal",
+                prot: "56 g",
+                carb: "154 g",
+                fib: "14 g"
+            }
+        },
+
+        "sexta": {
+            label: "SEXTA-FEIRA",
+            img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&q=80",
+            imgManha: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=500&q=80",
+            imgAlmoco: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80",
+            imgTarde: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&q=80",
+            manha: "Pão de batata com queijo mussarela e suco de morango.",
+            almoco: "Pernil suíno, arroz, feijão, farofa e salada.",
+            tarde: "Pizza caseira e suco de maracujá.",
+            tags: ["Glúten", "Leite"],
+            nutri: {
+                kcal: "1.310 kcal",
+                prot: "65 g",
+                carb: "162 g",
+                fib: "16 g"
+            }
+        }
+    };
+
+    // =====================================
+    // 2. CARREGAR CARDÁPIO SALVO
+    // =====================================
+
+    let dadosCardapio;
+
+    try {
+        const salvo = localStorage.getItem("cardapio_escola_3refeicoes");
+        dadosCardapio = salvo
+            ? { ...cardapioPadrao, ...JSON.parse(salvo) }
+            : JSON.parse(JSON.stringify(cardapioPadrao));
+    } catch (erro) {
+        dadosCardapio = JSON.parse(JSON.stringify(cardapioPadrao));
+    }
+
+    // =====================================
+    // 3. DATA DA SEMANA
+    // =====================================
+
+    function atualizarDataSemana() {
+        const diaSemana = hoje.getDay();
+        const diferenca = diaSemana === 0 ? -6 : 1 - diaSemana;
+
+        const segunda = new Date(hoje);
+        segunda.setDate(hoje.getDate() + diferenca);
+
+        const sexta = new Date(segunda);
+        sexta.setDate(segunda.getDate() + 4);
+
+        const meses = [
+            "jan", "fev", "mar", "abr",
+            "mai", "jun", "jul", "ago",
+            "set", "out", "nov", "dez"
+        ];
+
+        document.getElementById("semana-atual").textContent =
+            `📅 ${segunda.getDate()} a ${sexta.getDate()} de ${meses[sexta.getMonth()]}`;
+    }
+
+    atualizarDataSemana();
+
+    // =====================================
+    // 4. RENDERIZAR CARDÁPIO
+    // =====================================
+
+    const listaRefeicoes = document.getElementById("lista-refeicoes");
+
+    function renderizarCardapio() {
+        listaRefeicoes.innerHTML = "";
+
+        const diaHojeNome = diasNomes[hoje.getDay()];
+
+        ordemDias.forEach(diaKey => {
+            const item = dadosCardapio[diaKey];
+
+            if (!item) return;
+
+            const article = document.createElement("article");
+            article.className = "dia";
+            article.dataset.dia = diaKey;
+
+            if (diaKey === diaHojeNome) {
+                article.classList.add("destaque-hoje");
+            }
+
+            const tagsHtml = item.tags.length
+                ? `<div class="tags">${item.tags.map(t => `<span>${t}</span>`).join("")}</div>`
+                : `<div class="tags"><span class="tag-livre">Sem alergênicos comuns</span></div>`;
+
+            article.innerHTML = `
+                <span class="dia-label">${item.label}</span>
+
+                <img src="${item.img}" alt="Almoço de ${item.label}">
+
+                <div class="bloco-refeicao-card" data-periodo="manha">
+                    <strong>☀️ Lanche da manhã</strong>
+                    <p>${item.manha}</p>
+                </div>
+
+                <div class="bloco-refeicao-card destaque-almoco" data-periodo="almoco">
+                    <strong>🍽️ Almoço</strong>
+                    <p>${item.almoco}</p>
+                </div>
+
+                <div class="bloco-refeicao-card" data-periodo="tarde">
+                    <strong>🌤️ Lanche da tarde</strong>
+                    <p>${item.tarde}</p>
+                </div>
+
+                ${tagsHtml}
+            `;
+
+            listaRefeicoes.appendChild(article);
+        });
+
+        filtrarCardapio();
+        exibirRefeicaoDoDia(diaHojeNome);
+    }
+
+    // =====================================
+    // 5. FILTROS
+    // =====================================
+
+    const inputAlimento = document.getElementById("filtro-alimento");
+    const selectDia = document.getElementById("filtro-dia");
+    const selectTipo = document.getElementById("filtro-tipo");
+    const selectRestricao = document.getElementById("filtro-restricao");
+    const aviso = document.getElementById("aviso-sem-resultado");
+
+    function normalizar(texto) {
+        return texto.toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function filtrarCardapio() {
+        const texto = normalizar(inputAlimento.value.trim());
+        const dia = selectDia.value;
+        const periodo = selectTipo.value;
+        const restricao = normalizar(selectRestricao.value);
+
+        const cards = document.querySelectorAll("#lista-refeicoes .dia");
+        let quantidade = 0;
+
+        cards.forEach(card => {
+            const blocos = card.querySelectorAll(".bloco-refeicao-card");
+
+            blocos.forEach(bloco => {
+                bloco.style.display =
+                    !periodo || bloco.dataset.periodo === periodo
+                        ? ""
+                        : "none";
+            });
+
+            const conteudo = normalizar(card.textContent);
+
+            const tags = Array.from(
+                card.querySelectorAll(".tags span")
+            ).map(tag => normalizar(tag.textContent.trim()));
+
+            const correspondeTexto = !texto || conteudo.includes(texto);
+            const correspondeDia = !dia || card.dataset.dia === dia;
+            const atendeRestricao = !restricao || !tags.includes(restricao);
+
+            const mostrar =
+                correspondeTexto &&
+                correspondeDia &&
+                atendeRestricao;
+
+            card.style.display = mostrar ? "" : "none";
+
+            if (mostrar) quantidade++;
+        });
+
+        aviso.style.display = quantidade === 0 ? "block" : "none";
+    }
+
+    inputAlimento.addEventListener("input", filtrarCardapio);
+    selectDia.addEventListener("change", filtrarCardapio);
+    selectTipo.addEventListener("change", filtrarCardapio);
+    selectRestricao.addEventListener("change", filtrarCardapio);
+
+    document.getElementById("limpar-filtros").addEventListener("click", function () {
+        inputAlimento.value = "";
+        selectDia.value = "";
+        selectTipo.value = "";
+        selectRestricao.value = "";
+
+        filtrarCardapio();
+    });
+
+    // =====================================
+    // 6. IMPRIMIR / SALVAR PDF
+    // =====================================
+
+    document.getElementById("baixar-pdf").addEventListener("click", function () {
+        document.body.classList.add("print-cardapio");
+
+        window.print();
+
+        document.body.classList.remove("print-cardapio");
+    });
+
+    // =====================================
+    // 7. MODO TV
+    // =====================================
+
+    const telaTv = document.getElementById("tela-refeitorio");
+
+    let diaTvAtual = ordemDias.includes(diasNomes[hoje.getDay()])
+        ? diasNomes[hoje.getDay()]
+        : "segunda";
+
+    let intervaloRelogioTv = null;
+
+    function atualizarTelaTv(diaKey) {
+        diaTvAtual = diaKey;
+
+        const item = dadosCardapio[diaKey];
+
+        if (!item) return;
+
+        document.getElementById("tv-dia-titulo").textContent =
+            `CARDÁPIO DE ${item.label}`;
+
+        document.getElementById("tv-texto-manha").textContent = item.manha;
+        document.getElementById("tv-texto-almoco").textContent = item.almoco;
+        document.getElementById("tv-texto-tarde").textContent = item.tarde;
+
+        document.getElementById("tv-img-manha").src = item.imgManha || item.img;
+        document.getElementById("tv-img-almoco").src = item.imgAlmoco || item.img;
+        document.getElementById("tv-img-tarde").src = item.imgTarde || item.img;
+
+        document.getElementById("tv-nutri-resumo").textContent =
+            `Total diário: ${item.nutri.kcal} • ${item.nutri.prot} Proteínas`;
+
+        document.querySelectorAll("#tv-seletor-dias button").forEach(btn => {
+            btn.classList.toggle("ativo", btn.dataset.dia === diaKey);
+        });
+
+        const hora = new Date().getHours();
+
+        const cardManha = document.getElementById("tv-card-manha");
+        const cardAlmoco = document.getElementById("tv-card-almoco");
+        const cardTarde = document.getElementById("tv-card-tarde");
+        const badgeTurno = document.getElementById("tv-status-turno");
+
+        [cardManha, cardAlmoco, cardTarde].forEach(card => {
+            card.classList.remove("tv-destaque-agora");
+        });
+
+        if (hora < 10) {
+            cardManha.classList.add("tv-destaque-agora");
+            badgeTurno.textContent = "☀️ Lanche da manhã";
+        } else if (hora < 14) {
+            cardAlmoco.classList.add("tv-destaque-agora");
+            badgeTurno.textContent = "🍽️ Almoço";
+        } else {
+            cardTarde.classList.add("tv-destaque-agora");
+            badgeTurno.textContent = "🌤️ Lanche da tarde";
+        }
+    }
+
+    function atualizarRelogioTv() {
+        const agora = new Date();
+
+        const hh = String(agora.getHours()).padStart(2, "0");
+        const mm = String(agora.getMinutes()).padStart(2, "0");
+
+        document.getElementById("tv-relogio").textContent = `${hh}:${mm}`;
+    }
+
+    document.getElementById("abrir-modo-tv").addEventListener("click", function () {
+        telaTv.hidden = false;
+        document.body.style.overflow = "hidden";
+
+        atualizarTelaTv(diaTvAtual);
+        atualizarRelogioTv();
+
+        clearInterval(intervaloRelogioTv);
+        intervaloRelogioTv = setInterval(atualizarRelogioTv, 1000);
+    });
+
+    function fecharModoTv() {
+        telaTv.hidden = true;
+        document.body.style.overflow = "";
+
+        clearInterval(intervaloRelogioTv);
+    }
+
+    document.getElementById("fechar-modo-tv").addEventListener("click", fecharModoTv);
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !telaTv.hidden) {
+            fecharModoTv();
+        }
+    });
+
+    document.querySelectorAll("#tv-seletor-dias button").forEach(btn => {
+        btn.addEventListener("click", function () {
+            atualizarTelaTv(this.dataset.dia);
+        });
+    });
+
+
+    // =====================================
+    // 6. HOJE NA ESCOLA E INFORMAÇÕES NUTRICIONAIS
+    // =====================================
+
+    function exibirRefeicaoDoDia(nomeDia, dataFormatada = null) {
+        const heading = document.getElementById("secao-hoje-heading");
+        const tituloHoje = document.getElementById("hoje-titulo");
+        const descricaoHoje = document.getElementById("hoje-descricao");
+        const detalhesHoje = document.getElementById("hoje-detalhes");
+
+        heading.textContent = dataFormatada
+            ? `Programação de ${dataFormatada}`
+            : "Hoje na escola";
+
+        const item = dadosCardapio[nomeDia];
+
+        if (item) {
+            tituloHoje.textContent = `${item.label} — 3 Refeições Programadas`;
+            descricaoHoje.textContent = "Confira tudo o que será servido ao longo do dia:";
+
+            detalhesHoje.innerHTML = `
+                <p><strong>☀️ Lanche da manhã:</strong> ${item.manha}</p>
+                <p><strong>🍽️ Almoço:</strong> ${item.almoco}</p>
+                <p><strong>🌤️ Lanche da tarde:</strong> ${item.tarde}</p>
+            `;
+
+            document.getElementById("nutri-calorias").textContent = item.nutri.kcal;
+            document.getElementById("nutri-proteinas").textContent = item.nutri.prot;
+            document.getElementById("nutri-carboidratos").textContent = item.nutri.carb;
+            document.getElementById("nutri-fibras").textContent = item.nutri.fib;
+        } else {
+            tituloHoje.textContent = "Sem refeições programadas";
+            descricaoHoje.textContent = "O cardápio escolar funciona de segunda a sexta-feira.";
+            detalhesHoje.innerHTML = "";
+
+            document.getElementById("nutri-calorias").textContent = "-";
+            document.getElementById("nutri-proteinas").textContent = "-";
+            document.getElementById("nutri-carboidratos").textContent = "-";
+            document.getElementById("nutri-fibras").textContent = "-";
+        }
+    }
+
+    renderizarCardapio();
+
+    // =====================================
+    // 7. CALENDÁRIO INTERATIVO
+    // =====================================
+
+    const mesAno = document.getElementById("mes-ano");
+    const datasCalendario = document.getElementById("datas-calendario");
+
+    let ano = hoje.getFullYear();
+    let mes = hoje.getMonth();
+
+    const nomesMeses = [
+        "Janeiro", "Fevereiro", "Março", "Abril",
+        "Maio", "Junho", "Julho", "Agosto",
+        "Setembro", "Outubro", "Novembro", "Dezembro"
+    ];
+
+    function criarCalendario() {
+        mesAno.textContent = nomesMeses[mes] + " de " + ano;
+        datasCalendario.innerHTML = "";
+
+        const primeiroDia = new Date(ano, mes, 1, 12).getDay();
+        const totalDias = new Date(ano, mes + 1, 0, 12).getDate();
+
+        for (let i = 0; i < primeiroDia; i++) {
+            const vazio = document.createElement("span");
+            vazio.setAttribute("aria-hidden", "true");
+            datasCalendario.appendChild(vazio);
+        }
+
+        for (let dia = 1; dia <= totalDias; dia++) {
+            const elemento = document.createElement("span");
+            elemento.textContent = dia;
+
+            const dataAtual = new Date(ano, mes, dia, 12);
+            const diaDaSemana = dataAtual.getDay();
+
+            const ehHoje =
+                dia === hoje.getDate() &&
+                mes === hoje.getMonth() &&
+                ano === hoje.getFullYear();
+
+            if (ehHoje) {
+                elemento.classList.add("hoje");
+                elemento.setAttribute("aria-current", "date");
+            } else if (diaDaSemana >= 1 && diaDaSemana <= 5) {
+                elemento.classList.add("dia-letivo");
+            }
+
+            elemento.addEventListener("click", function () {
+                datasCalendario.querySelectorAll("span").forEach(s => {
+                    s.classList.remove("selecionado");
+                });
+
+                elemento.classList.add("selecionado");
+
+                const dataStr =
+                    `${String(dia).padStart(2, "0")}/${String(mes + 1).padStart(2, "0")}/${ano}`;
+
+                exibirRefeicaoDoDia(diasNomes[diaDaSemana], dataStr);
+
+                document.getElementById("hoje-escola").scrollIntoView({
+                    behavior: "smooth"
+                });
+            });
+
+            datasCalendario.appendChild(elemento);
+        }
+
+        const totalElementos = datasCalendario.children.length;
+        const restantes = (7 - (totalElementos % 7)) % 7;
+
+        for (let i = 0; i < restantes; i++) {
+            const vazio = document.createElement("span");
+            vazio.setAttribute("aria-hidden", "true");
+            datasCalendario.appendChild(vazio);
+        }
+    }
+
+    document.getElementById("mes-anterior").addEventListener("click", function () {
+        mes--;
+
+        if (mes < 0) {
+            mes = 11;
+            ano--;
+        }
+
+        criarCalendario();
+    });
+
+    document.getElementById("mes-proximo").addEventListener("click", function () {
+        mes++;
+
+        if (mes > 11) {
+            mes = 0;
+            ano++;
+        }
+
+        criarCalendario();
+    });
+
+    criarCalendario();
+
+    // =====================================
+    // 8. PROGRESSO DA SEMANA
+    // =====================================
+
+    function atualizarProgresso() {
+        const diaAtual = hoje.getDay();
+        const dias = document.querySelectorAll("#dias-progresso span");
+
+        let concluidos = 0;
+        let mensagem = "";
+
+        if (diaAtual === 0 || diaAtual === 6) {
+            concluidos = 5;
+            mensagem = "A semana letiva foi concluída!";
+        } else {
+            concluidos = diaAtual;
+            mensagem = `Hoje é ${ordemDias[diaAtual - 1]}-feira. Acompanhe o progresso da semana.`;
+        }
+
+        const porcentagem = concluidos * 20;
+
+        document.getElementById("progresso-barra").style.width = porcentagem + "%";
+        document.getElementById("porcentagem").textContent = porcentagem + "%";
+        document.getElementById("mensagem-progresso").textContent = mensagem;
+
+        dias.forEach((elemento, indice) => {
+            elemento.classList.remove("concluido", "atual");
+
+            if (indice < concluidos - 1 || diaAtual === 0 || diaAtual === 6) {
+                elemento.classList.add("concluido");
+            }
+
+            if (diaAtual >= 1 && diaAtual <= 5 && indice === diaAtual - 1) {
+                elemento.classList.add("atual");
+            }
+        });
+    }
+
+    atualizarProgresso();
+
+    // =====================================
+    // 9. AVALIAÇÃO RÁPIDA
+    // =====================================
+
+    let dadosVotos = JSON.parse(localStorage.getItem("votos_sabor_escola")) || {
+        soma: 115,
+        total: 24,
+        positivos: 23
+    };
+
+    function atualizarResumoVotos() {
+        const media = (dadosVotos.soma / dadosVotos.total).toFixed(1);
+        const aprovacao = Math.round(
+            (dadosVotos.positivos / dadosVotos.total) * 100
+        );
+
+        document.getElementById("media-avaliacao").textContent =
+            `⭐ ${media} / 5.0`;
+
+        document.getElementById("total-votos").textContent =
+            `Baseado em ${dadosVotos.total} avaliações da semana`;
+
+        document.getElementById("percentual-aprovacao").textContent =
+            `${aprovacao}% de aprovação`;
+    }
+
+    atualizarResumoVotos();
+
+    document.querySelectorAll(".btn-reacao").forEach(btn => {
+        btn.addEventListener("click", function () {
+            const nota = Number(this.dataset.nota);
+
+            dadosVotos.soma += nota;
+            dadosVotos.total++;
+
+            if (nota >= 4) {
+                dadosVotos.positivos++;
+            }
+
+            localStorage.setItem(
+                "votos_sabor_escola",
+                JSON.stringify(dadosVotos)
+            );
+
+            atualizarResumoVotos();
+
+            const retorno = document.getElementById("retorno-avaliacao");
+            retorno.textContent = "✅ Obrigado pelo seu voto!";
+
+            setTimeout(() => {
+                retorno.textContent = "";
+            }, 4000);
+        });
+    });
+
+    // =====================================
+    // 10. FORMULÁRIO DE CONTATO
+    // =====================================
+
+    document.getElementById("form-contato").addEventListener("submit", function (evento) {
+        evento.preventDefault();
+
+        alert("Mensagem registrada com sucesso!\n\nA equipe do Sabor na Escola agradece seu contato.");
+
+        this.reset();
+    });
+
+    // =====================================
+    // 11. MODAL ADMINISTRATIVO
+    // =====================================
+
+    const SENHA_DEMO = "admin123";
+
+    const modalAdmin = document.getElementById("modal-admin");
+    const boxLogin = document.getElementById("admin-login");
+    const boxPainel = document.getElementById("admin-painel");
+    const inputSenha = document.getElementById("senha-admin");
+    const erroAdmin = document.getElementById("erro-admin");
+
+    document.getElementById("abrir-modal-admin").addEventListener("click", () => {
+        modalAdmin.hidden = false;
+    });
+
+    document.getElementById("fechar-modal-admin").addEventListener("click", () => {
+        modalAdmin.hidden = true;
+    });
+
+    modalAdmin.addEventListener("click", (e) => {
+        if (e.target === modalAdmin) {
+            modalAdmin.hidden = true;
+        }
+    });
+
+    document.getElementById("entrar-admin").addEventListener("click", () => {
+        if (inputSenha.value === SENHA_DEMO) {
+            boxLogin.hidden = true;
+            boxPainel.hidden = false;
+
+            erroAdmin.textContent = "";
+            inputSenha.value = "";
+
+            carregarDadosFormularioEdicao();
+        } else {
+            erroAdmin.textContent = "❌ Senha incorreta. Tente novamente.";
+        }
+    });
+
+    document.getElementById("sair-admin").addEventListener("click", () => {
+        boxPainel.hidden = true;
+        boxLogin.hidden = false;
+        modalAdmin.hidden = true;
+    });
+
+    document.querySelectorAll(".aba-admin").forEach(aba => {
+        aba.addEventListener("click", function () {
+            document.querySelectorAll(".aba-admin").forEach(a => {
+                a.classList.remove("ativa");
+            });
+
+            document.querySelectorAll(".conteudo-aba").forEach(c => {
+                c.hidden = true;
+            });
+
+            this.classList.add("ativa");
+
+            document.getElementById(this.dataset.aba).hidden = false;
+        });
+    });
+
+    // =====================================
+    // EDIÇÃO DO CARDÁPIO
+    // =====================================
+
+    const editDia = document.getElementById("edit-dia");
+
+    function carregarDadosFormularioEdicao() {
+        const item = dadosCardapio[editDia.value];
+
+        document.getElementById("edit-manha").value = item.manha;
+        document.getElementById("edit-almoco").value = item.almoco;
+        document.getElementById("edit-tarde").value = item.tarde;
+        document.getElementById("edit-kcal").value = item.nutri.kcal;
+        document.getElementById("edit-prot").value = item.nutri.prot;
+    }
+
+    editDia.addEventListener("change", carregarDadosFormularioEdicao);
+
+    document.getElementById("form-editar-cardapio").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const d = editDia.value;
+
+        dadosCardapio[d].manha = document.getElementById("edit-manha").value.trim();
+        dadosCardapio[d].almoco = document.getElementById("edit-almoco").value.trim();
+        dadosCardapio[d].tarde = document.getElementById("edit-tarde").value.trim();
+
+        dadosCardapio[d].nutri.kcal = document.getElementById("edit-kcal").value.trim();
+        dadosCardapio[d].nutri.prot = document.getElementById("edit-prot").value.trim();
+
+        localStorage.setItem(
+            "cardapio_escola_3refeicoes",
+            JSON.stringify(dadosCardapio)
+        );
+
+        renderizarCardapio();
+
+        atualizarTelaTv(diaTvAtual);
+
+        const msg = document.getElementById("retorno-edit-cardapio");
+
+        msg.textContent = "✅ As refeições foram atualizadas com sucesso!";
+
+        setTimeout(() => {
+            msg.textContent = "";
+        }, 3500);
+    });
+
+    // =====================================
+    // 12. MURAL DE AVISOS
+    // =====================================
+
+    const listaAvisosPublica = document.getElementById("lista-avisos");
+    const listaAvisosAdmin = document.getElementById("admin-lista-avisos");
+
+    let avisosSalvos = JSON.parse(
+        localStorage.getItem("avisos_sabor_escola_v2")
+    ) || [
+        {
+            categoria: "CARDÁPIO",
+            data: "Hoje",
+            titulo: "Frutas frescas da agricultura familiar",
+            texto: "Nesta semana teremos melancia e laranja de produtores locais."
+        },
+        {
+            categoria: "NUTRIÇÃO",
+            data: "Esta semana",
+            titulo: "Atenção às restrições alimentares",
+            texto: "Pais e responsáveis: mantenham os dados de restrições alimentares atualizados na secretaria."
+        },
+        {
+            categoria: "PROJETO",
+            data: "Comunicado",
+            titulo: "Campanha Desperdício Zero",
+            texto: "Sirva apenas o que for comer! Juntos evitamos o desperdício."
+        }
+    ];
+
+    function renderizarAvisos() {
+        listaAvisosPublica.innerHTML = "";
+        listaAvisosAdmin.innerHTML = "";
+
+        if (avisosSalvos.length === 0) {
+            listaAvisosPublica.textContent = "Nenhum comunicado publicado.";
+            listaAvisosAdmin.textContent = "Nenhum aviso cadastrado.";
+            document.getElementById("tv-aviso-texto").textContent =
+                "Acompanhe os avisos da escola.";
+            return;
+        }
+
+        document.getElementById("tv-aviso-texto").textContent =
+            `${avisosSalvos[0].titulo}: ${avisosSalvos[0].texto}`;
+
+        avisosSalvos.forEach((avisoItem, index) => {
+            const article = document.createElement("article");
+            article.className = "aviso-card";
+
+            const corpo = document.createElement("div");
+            corpo.className = "aviso-corpo";
+
+            const categoria = document.createElement("span");
+            categoria.className = "aviso-tag";
+            categoria.textContent = avisoItem.categoria || "COMUNICADO";
+
+            const data = document.createElement("small");
+            data.textContent = avisoItem.data || "Recente";
+
+            const titulo = document.createElement("strong");
+            titulo.textContent = avisoItem.titulo;
+
+            const texto = document.createElement("p");
+            texto.textContent = avisoItem.texto;
+
+            corpo.append(categoria, data, titulo, texto);
+            article.appendChild(corpo);
+            listaAvisosPublica.appendChild(article);
+
+            const adminItem = document.createElement("div");
+            adminItem.className = "admin-aviso-item";
+
+            const informacoes = document.createElement("div");
+
+            const tituloAdmin = document.createElement("strong");
+            tituloAdmin.textContent =
+                `[${avisoItem.categoria}] ${avisoItem.titulo}`;
+
+            const textoAdmin = document.createElement("p");
+            textoAdmin.textContent = avisoItem.texto;
+
+            const excluir = document.createElement("button");
+            excluir.type = "button";
+            excluir.textContent = "Excluir";
+
+            excluir.addEventListener("click", function () {
+                avisosSalvos.splice(index, 1);
+
+                localStorage.setItem(
+                    "avisos_sabor_escola_v2",
+                    JSON.stringify(avisosSalvos)
+                );
+
+                renderizarAvisos();
+            });
+
+            informacoes.append(tituloAdmin, textoAdmin);
+            adminItem.append(informacoes, excluir);
+
+            listaAvisosAdmin.appendChild(adminItem);
+        });
+    }
+
+    renderizarAvisos();
+
+    document.getElementById("form-aviso").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const categoria = document.getElementById("categoria-aviso").value;
+        const titulo = document.getElementById("titulo-aviso").value.trim();
+        const texto = document.getElementById("texto-aviso").value.trim();
+
+        if (!titulo || !texto) return;
+
+        avisosSalvos.unshift({
+            categoria,
+            data: "Agora",
+            titulo,
+            texto
+        });
+
+        localStorage.setItem(
+            "avisos_sabor_escola_v2",
+            JSON.stringify(avisosSalvos)
+        );
+
+        renderizarAvisos();
+        this.reset();
+    });
+
+    // =====================================
+    // 13. BOTÃO VOLTAR AO TOPO
+    // =====================================
+
+    const btnTopo = document.getElementById("btn-topo");
+
+    window.addEventListener("scroll", () => {
+        btnTopo.style.display = window.scrollY > 400 ? "flex" : "none";
+    });
+
+    btnTopo.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+
+    // =====================================
+    // FINALIZAÇÃO
+    // =====================================
+
+    atualizarDataSemana();
+    atualizarProgresso();
+    renderizarAvisos();
+
+});
+
+// =====================================
+// 14. ACESSIBILIDADE GLOBAL
+// =====================================
+
+let tamanhoFonte = 100;
+
+function mudarFonte(direcao) {
+    tamanhoFonte += direcao * 10;
+
+    if (tamanhoFonte > 130) tamanhoFonte = 130;
+    if (tamanhoFonte < 85) tamanhoFonte = 85;
+
+    document.body.style.zoom = tamanhoFonte + "%";
+}
+
+function alternarContraste() {
+    document.body.classList.toggle("alto-contraste");
+}
+
+</script>
+
+
+
+</body>
+</html>
